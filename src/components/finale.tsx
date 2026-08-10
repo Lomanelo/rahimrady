@@ -1,10 +1,32 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
+
+const CHANNELS = [
+  {
+    id: 'email',
+    label: 'EMAIL',
+    handle: 'rahimrady@gmail.com',
+    href: 'mailto:rahimrady@gmail.com',
+  },
+  {
+    id: 'linkedin',
+    label: 'LINKEDIN',
+    handle: 'rahim-rady',
+    href: 'https://www.linkedin.com/in/rahim-rady-0a9a7a248/',
+  },
+  {
+    id: 'instagram',
+    label: 'INSTAGRAM',
+    handle: '@rahimrady',
+    href: 'https://www.instagram.com/rahimrady/',
+  },
+]
 
 export function Finale() {
   const sectionRef = useRef<HTMLElement>(null)
   const reduced = useReducedMotion()
+  const [open, setOpen] = useState(false)
 
   useLayoutEffect(() => {
     if (reduced) return
@@ -81,16 +103,54 @@ export function Finale() {
             </span>
           </h2>
 
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row md:mt-14 md:gap-6">
-            <a
-              href="https://rahimrady.com"
-              target="_blank"
-              rel="noreferrer"
-              className="finale-cta group inline-flex items-center justify-between gap-6 border border-ember bg-ember px-8 py-5 font-mono text-[11px] tracking-widest2 text-ink transition-colors duration-300 hover:bg-transparent hover:text-ember"
-            >
-              GET IN TOUCH
-              <span className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">↗</span>
-            </a>
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-start md:mt-14 md:gap-6">
+            <div className="finale-cta flex flex-col">
+              <button
+                type="button"
+                onClick={() => setOpen((v) => !v)}
+                aria-expanded={open}
+                aria-controls="contact-channels"
+                className="group inline-flex items-center justify-between gap-6 border border-ember bg-ember px-8 py-5 font-mono text-[11px] tracking-widest2 text-ink transition-colors duration-300 hover:bg-transparent hover:text-ember"
+              >
+                GET IN TOUCH
+                <span
+                  className={`transition-transform duration-300 ${open ? 'rotate-45 text-current' : 'group-hover:-translate-y-0.5 group-hover:translate-x-0.5'}`}
+                >
+                  {open ? '×' : '↗'}
+                </span>
+              </button>
+
+              <div
+                id="contact-channels"
+                className={`overflow-hidden transition-all duration-500 ease-out ${
+                  open ? 'mt-3 max-h-80 opacity-100' : 'max-h-0 opacity-0'
+                }`}
+              >
+                <ul className="hud-corner border border-cream/15 bg-ink/90 backdrop-blur-sm" role="list">
+                  {CHANNELS.map((ch) => (
+                    <li key={ch.id} className="border-b border-cream/10 last:border-b-0">
+                      <a
+                        href={ch.href}
+                        target={ch.id === 'email' ? undefined : '_blank'}
+                        rel={ch.id === 'email' ? undefined : 'noreferrer'}
+                        className="group flex items-center justify-between gap-8 px-5 py-4 transition-colors duration-300 hover:bg-ember/10"
+                      >
+                        <span className="flex flex-col gap-1">
+                          <span className="font-mono text-[9px] tracking-widest2 text-ember">{ch.label}</span>
+                          <span className="font-mono text-[11px] tracking-wider text-cream/80 transition-colors group-hover:text-cream">
+                            {ch.handle}
+                          </span>
+                        </span>
+                        <span className="font-mono text-cream/40 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-ember">
+                          ↗
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
             <a
               href="https://github.com/Lomanelo"
               target="_blank"
