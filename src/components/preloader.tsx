@@ -1,41 +1,33 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-const SLATES = ['SIGNAL FOUND', 'CALIBRATING LIGHT', 'LOADING WORLD']
+type PreloaderProps = {
+  /** 0–1 loading progress of the opening scene */
+  progress: number
+  ready: boolean
+  onDone: () => void
+}
 
-export function Preloader({ onDone }: { onDone: () => void }) {
+export function Preloader({ progress, ready, onDone }: PreloaderProps) {
   const rootRef = useRef<HTMLDivElement>(null)
-  const [progress, setProgress] = useState(0)
-  const doneRef = useRef(false)
+  const leaving = useRef(false)
+  const shownAt = useRef(performance.now())
 
   useEffect(() => {
-    const start = performance.now()
-    const DURATION = 1500
-    let raf = 0
+    if (!ready || leaving.current) return
+    leaving.current = true
+    const elapsed = performance.now() - shownAt.current
+    const wait = Math.max(0, 900 - elapsed) // let the boot read for a beat
+    gsap.to(rootRef.current, {
+      yPercent: -100,
+      duration: 0.9,
+      ease: 'power4.inOut',
+      delay: wait / 1000,
+      onComplete: onDone,
+    })
+  }, [ready, onDone])
 
-    const step = (now: number) => {
-      const t = Math.min(1, (now - start) / DURATION)
-      // ease so the counter feels mechanical, not linear
-      const eased = 1 - Math.pow(1 - t, 3)
-      setProgress(Math.round(eased * 100))
-      if (t < 1) {
-        raf = requestAnimationFrame(step)
-      } else if (!doneRef.current) {
-        doneRef.current = true
-        gsap.to(rootRef.current, {
-          yPercent: -100,
-          duration: 0.9,
-          ease: 'power4.inOut',
-          delay: 0.15,
-          onComplete: onDone,
-        })
-      }
-    }
-    raf = requestAnimationFrame(step)
-    return () => cancelAnimationFrame(raf)
-  }, [onDone])
-
-  const slate = SLATES[Math.min(SLATES.length - 1, Math.floor((progress / 100) * SLATES.length))]
+  const pct = Math.round(progress * 100)
 
   return (
     <div
@@ -44,17 +36,30 @@ export function Preloader({ onDone }: { onDone: () => void }) {
       aria-hidden="true"
     >
       <div className="flex items-center justify-between font-mono text-[11px] tracking-widest2 text-dune">
-        <span>RAHIM RADY</span>
-        <span>EST. SIGNAL 001</span>
+        <span className="flex items-center gap-2.5">
+          <span className="font-jp text-sm text-ember">鬼</span> ONI://PROTOCOL
+        </span>
+        <span>SIGNAL 001</span>
       </div>
+
+      <div className="flex flex-col items-center gap-3">
+        <p className="font-jp text-xs tracking-[0.7em] text-dune">起動中</p>
+        <p className="font-mono text-[10px] tracking-widest2 text-cream/60">BOOTING CHARACTER FILE</p>
+      </div>
+
       <div className="flex items-end justify-between">
         <div>
-          <p className="mb-3 font-mono text-[11px] tracking-widest2 text-ember">{slate}</p>
+          <p className="mb-3 font-mono text-[11px] tracking-widest2 text-ember">
+            {pct < 100 ? 'LOADING REEL 01' : 'SIGNAL LOCKED'}
+          </p>
           <div className="h-px w-40 bg-smoke md:w-64">
-            <div className="chapter-rule h-px" style={{ width: `${progress}%` }} />
+            <div
+              className="h-px bg-gradient-to-r from-ember to-transparent transition-[width] duration-200"
+              style={{ width: `${pct}%` }}
+            />
           </div>
         </div>
-        <span className="display-hero text-6xl text-cream md:text-8xl">{progress}</span>
+        <span className="display-hero text-6xl text-cream md:text-8xl">{pct}</span>
       </div>
     </div>
   )

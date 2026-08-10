@@ -1,14 +1,11 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 import { Preloader } from './components/preloader'
 import { Header } from './components/header'
-import { Hero } from './components/hero'
-import { Manifesto } from './components/manifesto'
-import { Engine } from './components/engine'
-import { Work } from './components/work'
-import { Signals } from './components/signals'
+import { Film } from './components/film'
+import { Dossier } from './components/dossier'
 import { Finale } from './components/finale'
 import { useReducedMotion } from './hooks/use-reduced-motion'
 
@@ -16,6 +13,8 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function App() {
   const [loaded, setLoaded] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [progress, setProgress] = useState(0)
   const lenisRef = useRef<Lenis | null>(null)
   const reduced = useReducedMotion()
 
@@ -23,7 +22,7 @@ export default function App() {
     if (reduced) return
 
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true,
     })
@@ -42,20 +41,31 @@ export default function App() {
   }, [reduced])
 
   useEffect(() => {
-    // pins/measurements depend on the display font being ready
     document.fonts?.ready.then(() => ScrollTrigger.refresh())
   }, [])
 
+  // hold the film at frame zero until the preloader lifts
+  useEffect(() => {
+    if (!lenisRef.current) return
+    if (loaded) lenisRef.current.start()
+    else lenisRef.current.stop()
+  }, [loaded, reduced])
+
+  const onProgress = useCallback((n: number, total: number) => {
+    setProgress(total > 0 ? n / total : 0)
+  }, [])
+  const onReady = useCallback(() => {
+    setProgress(1)
+    setReady(true)
+  }, [])
+
   return (
-    <div className="grain relative bg-ink text-cream">
-      {!loaded && <Preloader onDone={() => setLoaded(true)} />}
+    <div className="grain scanlines relative bg-ink text-cream">
+      {!loaded && <Preloader progress={progress} ready={ready} onDone={() => setLoaded(true)} />}
       <Header lenis={lenisRef} />
       <main>
-        <Hero started={loaded} />
-        <Manifesto />
-        <Engine />
-        <Work />
-        <Signals />
+        <Film onProgress={onProgress} onReady={onReady} />
+        <Dossier />
         <Finale />
       </main>
     </div>

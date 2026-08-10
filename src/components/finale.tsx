@@ -1,6 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { CinematicVideo } from '../lib/cinematic-video'
 import { useReducedMotion } from '../hooks/use-reduced-motion'
 
 export function Finale() {
@@ -15,31 +14,22 @@ export function Finale() {
         { yPercent: 105 },
         {
           yPercent: 0,
-          duration: 1.1,
+          duration: 1,
           ease: 'power4.out',
-          stagger: 0.14,
-          scrollTrigger: { trigger: '.finale-stage', start: 'top 60%' },
+          stagger: 0.12,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 60%' },
         },
       )
       gsap.fromTo(
         '.finale-cta',
-        { opacity: 0, y: 30 },
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.9,
+          duration: 0.8,
           ease: 'power3.out',
-          stagger: 0.12,
-          scrollTrigger: { trigger: '.finale-stage', start: 'top 45%' },
-        },
-      )
-      gsap.fromTo(
-        '.finale-video',
-        { scale: 1.15 },
-        {
-          scale: 1,
-          ease: 'none',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top bottom', end: 'bottom bottom', scrub: 0.5 },
+          stagger: 0.1,
+          scrollTrigger: { trigger: sectionRef.current, start: 'top 45%' },
         },
       )
     }, sectionRef)
@@ -47,15 +37,16 @@ export function Finale() {
   }, [reduced])
 
   return (
-    <section ref={sectionRef} id="contact" className="relative bg-ink" aria-label="Contact">
-      {/* tension marquee */}
-      <div className="overflow-hidden border-y border-cream/10 py-5" aria-hidden="true">
+    <section ref={sectionRef} id="contact" className="relative overflow-hidden bg-ink" aria-label="Contact">
+      {/* transmission marquee */}
+      <div className="overflow-hidden border-y border-cream/10 py-4" aria-hidden="true">
         <div className="animate-marquee flex w-max whitespace-nowrap">
           {Array.from({ length: 2 }).map((_, half) => (
             <span key={half} className="flex items-center">
               {Array.from({ length: 6 }).map((_, i) => (
                 <span key={i} className="mx-6 flex items-center gap-6 font-mono text-[11px] tracking-widest2 text-dune">
-                  LET'S BUILD SOMETHING INTELLIGENT <span className="text-ember">●</span>
+                  END OF TRANSMISSION <span className="font-jp text-ember">鬼</span> LET'S BUILD SOMETHING INTELLIGENT
+                  <span className="text-ember">●</span>
                 </span>
               ))}
             </span>
@@ -63,25 +54,30 @@ export function Finale() {
         </div>
       </div>
 
-      {/* final shot */}
-      <div className="finale-stage relative flex min-h-screen flex-col justify-between overflow-hidden">
-        <div className="finale-video absolute inset-0 will-change-transform">
-          <CinematicVideo src="/videos/finale.mp4" poster="/images/finale.jpg" dim={0.45} />
-        </div>
+      <div className="relative flex min-h-[88vh] flex-col justify-between px-6 pb-16 pt-20 md:px-12 md:pb-24">
+        <span
+          className="text-stroke-thin display-hero pointer-events-none absolute -left-6 bottom-0 select-none text-[46vw] leading-[0.8] opacity-30 md:text-[30vw]"
+          aria-hidden="true"
+        >
+          01
+        </span>
 
-        <p className="relative z-10 px-6 pt-24 font-mono text-[10px] tracking-widest2 text-dune md:px-12 md:text-[11px]">
-          SCENE 06 — <span className="text-ember">TRANSMISSION</span> / FINAL SHOT
+        <p className="relative z-10 font-mono text-[10px] tracking-widest2 text-dune md:text-[11px]">
+          FILE 06 — <span className="text-ember">TRANSMISSION</span> / OPEN CHANNEL
         </p>
 
-        <div className="relative z-10 px-6 pb-20 md:px-12 md:pb-28">
-          <h2 className="display-hero text-[13vw] leading-[0.9] text-cream md:text-[9vw]">
+        <div className="relative z-10">
+          <h2 className="display-hero text-[14vw] leading-[0.9] text-cream md:text-[9.5vw]">
             <span className="block overflow-hidden">
               <span className="finale-line block">WHAT SHOULD</span>
             </span>
             <span className="block overflow-hidden">
               <span className="finale-line block">
-                WE BUILD <span className="text-ember ember-glow">NEXT?</span>
+                WE <span className="text-stroke-ember">BUILD</span>
               </span>
+            </span>
+            <span className="block overflow-hidden">
+              <span className="finale-line text-ember ember-glow block">NEXT?</span>
             </span>
           </h2>
 
@@ -108,14 +104,11 @@ export function Finale() {
         </div>
       </div>
 
-      {/* end credits */}
-      <footer className="flex flex-col items-start justify-between gap-4 border-t border-cream/10 px-6 py-8 font-mono text-[9px] tracking-widest2 text-dune md:flex-row md:items-center md:px-12 md:text-[10px]">
+      <footer className="relative z-10 flex flex-col items-start justify-between gap-3 border-t border-cream/10 px-6 py-7 font-mono text-[9px] tracking-widest2 text-dune md:flex-row md:items-center md:px-12 md:text-[10px]">
         <span>© 2026 RAHIM RADY</span>
+        <span className="font-jp tracking-[0.5em]">ラヒム・ラディ</span>
         <span>
-          DIRECTED & ENGINEERED BY <span className="text-cream/70">RAHIM RADY</span>
-        </span>
-        <span>
-          FIN<span className="text-ember">.</span>
+          ONI://PROTOCOL — FIN<span className="text-ember">.</span>
         </span>
       </footer>
     </section>

@@ -11,11 +11,13 @@ export default {
         dune: '#8f867a',
         ember: '#ff5a1f',
         amber: '#ffa24b',
+        blood: '#d92b2b',
       },
       fontFamily: {
-        display: ['Anton', 'sans-serif'],
-        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'monospace'],
+        display: ['Rajdhani', 'sans-serif'],
+        sans: ['"Chakra Petch"', 'system-ui', 'sans-serif'],
+        jp: ['"Noto Sans JP"', 'sans-serif'],
+        mono: ['"Chakra Petch"', 'monospace'],
       },
       letterSpacing: {
         widest2: '0.35em',

@@ -1,16 +1,18 @@
-# RAHIM RADY — Building Intelligent Things
+# RAHIM RADY — ONI://PROTOCOL
 
-A cinematic portfolio experience. Six scenes, one story: **one person building intelligent things.**
+A scroll-driven cinematic character film. Ink black · charcoal · cream · neon orange.
 
-Ink black · charcoal · cream · neon orange.
+Scrolling is the projector: four AI-generated clips are chained end-frame-to-start-frame
+into one continuous story — **THE MASK → THE MERGE → THE RUN → THE REVEAL** — and the
+scroll position scrubs through the frames on a full-screen canvas.
 
 ## Stack
 
 - Vite + React 18 + TypeScript
 - Tailwind CSS
-- GSAP + ScrollTrigger (scroll choreography)
-- Lenis (smooth scrolling)
-- Cinematic stills & video generated with Higgsfield (Nano Banana Pro + Veo 3.1)
+- GSAP ScrollTrigger (scroll driver) + Lenis (smooth scroll)
+- Canvas frame-sequence playback (no `<video>` elements)
+- Assets: Higgsfield — Nano Banana Pro keyframes + Seedance 2.0 clips (start/end frame chained)
 
 ## Run
 
@@ -20,24 +22,21 @@ npm run dev      # http://localhost:5173
 npm run build    # type-check + production build
 ```
 
-## The scenes
+## How the film works
 
-| Scene | Section        | Asset                                            |
-| ----- | -------------- | ------------------------------------------------ |
-| 01    | The Arrival    | `/videos/hero.mp4` · `/images/arrival.jpg`       |
-| 02    | The Builder    | `/videos/builder.mp4` · `/images/builder.jpg`    |
-| 03    | The Intelligence (HireLens) | `/videos/hirelens.mp4` · `/images/hirelens.jpg` |
-| 04    | The Work       | `/images/{hirelens,scryped,optimus,rouhalia}.jpg` |
-| 05    | Signals        | `/images/portrait.jpg`                           |
-| 06    | Transmission   | `/videos/finale.mp4` · `/images/finale.jpg`      |
+- `public/frames/s1..s4/f_0001.jpg …` — the frame sequences (≈15 fps per 6 s clip)
+- `public/frames/manifest.json` — `{ "s1": 91, "s2": 91, … }` frame counts
+- `src/lib/frame-player.ts` — progressive loader (coarse pass first) + cover-fit canvas draw
+- `src/components/film.tsx` — maps scroll progress → (scene, frame), draws, drives the HUD
 
-## Swapping video assets
+Scene 1 loads a coarse pass before the preloader lifts; everything else streams in
+behind the scroll. Missing frames fall back to the nearest loaded frame, and each
+chapter's keyframe still (`public/images/kf*.jpg`) doubles as an instant poster.
+Reduced-motion visitors get the keyframe stills as plain sections.
 
-Drop a new mp4 over the matching file in `public/videos/`. That's it.
+## Replacing the film
 
-- Every video has a poster still (`public/images/*.jpg`) that renders instantly and
-  whenever the video is missing, still loading, or the visitor prefers reduced motion —
-  the site degrades gracefully with no code changes.
-- Keep clips short (6–10 s loops), 1920 px wide, H.264, no audio track.
-- `node scripts/optimize-images.mjs` converts freshly dropped PNG stills in
-  `public/images/` into web-weight JPEGs.
+1. Drop new clips through the extraction step (ffmpeg):
+   `ffmpeg -i clip.mp4 -vf "fps=15,scale=1600:-2" -q:v 4 s1/f_%04d.jpg`
+2. Update `public/frames/manifest.json` with the new frame counts.
+3. Keyframe stills in `public/images/kf0..kf4.jpg` are the posters / reduced-motion fallbacks.

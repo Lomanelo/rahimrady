@@ -2,10 +2,8 @@ import { type MutableRefObject, useEffect, useState } from 'react'
 import type Lenis from 'lenis'
 
 const LINKS = [
-  { id: 'engine', label: 'ENGINE' },
-  { id: 'work', label: 'WORK' },
-  { id: 'signals', label: 'SIGNALS' },
-  { id: 'contact', label: 'CONTACT' },
+  { id: 'dossier', label: 'DOSSIER' },
+  { id: 'contact', label: 'TRANSMISSION' },
 ]
 
 export function Header({ lenis }: { lenis: MutableRefObject<Lenis | null> }) {
@@ -33,9 +31,10 @@ export function Header({ lenis }: { lenis: MutableRefObject<Lenis | null> }) {
       <div className="flex items-center justify-between px-6 py-5 md:px-12">
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="font-mono text-xs tracking-widest2 text-cream transition-colors hover:text-ember"
+          className="flex items-center gap-2.5 font-mono text-xs tracking-widest2 text-cream transition-colors hover:text-ember"
           aria-label="Back to top"
         >
+          <span className="font-jp text-base leading-none text-ember">鬼</span>
           R—R
         </button>
         <nav className="hidden items-center gap-8 md:flex" aria-label="Sections">
