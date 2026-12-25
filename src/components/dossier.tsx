@@ -16,10 +16,10 @@ const ARSENAL = [
 ]
 
 const RECORD = [
-  { value: 3, suffix: '+', label: 'YEARS IN THE FIELD' },
-  { value: 4, suffix: '+', label: 'SYSTEMS SHIPPED' },
-  { value: 6, suffix: '', label: 'OPERATIVES LED' },
-  { value: 1, suffix: '', label: 'AI ENGINE BUILT' },
+  { value: 1, suffix: '', label: 'APP ON THE APP STORE' },
+  { value: 8, suffix: '', label: 'AGENT TOOLS WRITTEN' },
+  { value: 21, suffix: '', label: 'PULL REQUESTS ON ODORMAP' },
+  { value: 3, suffix: '', label: 'LANGUAGES SPOKEN' },
 ]
 
 export function Dossier() {
