@@ -22,6 +22,11 @@ export default defineConfig({
   build: {
     assetsDir: 'assets',
     rollupOptions: {
+      // two pages: the homepage at / and the scroll film at /film/
+      input: {
+        home: path.resolve(__dirname, 'index.html'),
+        film: path.resolve(__dirname, 'film/index.html'),
+      },
       output: {
         manualChunks: {
           'vendor': ['react', 'react-dom'],

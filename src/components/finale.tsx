@@ -12,8 +12,8 @@ const CHANNELS = [
   {
     id: 'linkedin',
     label: 'LINKEDIN',
-    handle: 'rahim-rady',
-    href: 'https://www.linkedin.com/in/rahim-rady-0a9a7a248/',
+    handle: 'rahimrady',
+    href: 'https://www.linkedin.com/in/rahimrady',
   },
   {
     id: 'instagram',

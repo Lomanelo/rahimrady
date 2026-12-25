@@ -1,32 +1,226 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0a0908" />
-    <title>Rahim Rady — ONI://PROTOCOL</title>
-    <meta
-      name="description"
-      content="Rahim Rady — Junior AI Engineer building intelligent products with Python, LLMs and FastAPI. A cinematic scroll-driven character experience."
-    />
-    <meta property="og:title" content="Rahim Rady — ONI://PROTOCOL" />
-    <meta
-      property="og:description"
-      content="Junior AI Engineer building intelligent products with Python, LLMs and FastAPI."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://rahimrady.com" />
-    <meta property="og:image" content="https://rahimrady.com/images/portrait.jpg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Chakra+Petch:wght@300;400;500;600&family=Noto+Sans+JP:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahim Rady, développeur IA junior à Lyon</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="canonical" href="https://rahimrady.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rahimrady.com/">
+<meta property="og:image" content="https://rahimrady.com/img/rahim.jpg">
+<meta name="description" content="Rahim Rady, développeur IA junior à Lyon. Un agent IA testé avec et sans ses outils, une application iPhone sur l’App Store, et de quoi me joindre.">
+<meta property="og:title" content="Rahim Rady, développeur IA junior">
+<meta property="og:description" content="Je construis des agents IA, puis je vérifie qu’ils ont raison.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--wine:#4b1322;--sky:#8fd0f2;--bg:light-dark(#ffffff,#1b0a10);--ink:light-dark(#23090f,#f8eef0);--soft:light-dark(#faf0ea,#2a1118);--mute:light-dark(#6a4a52,#cdb3ba);--link:light-dark(#8a1f3d,#8fd0f2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Rethink Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,46px)}
+p{margin:0;max-width:62ch}
+a{color:var(--link);text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.links{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:26px;font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--wine);color:#fff;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);min-height:min(88vh,720px)}
+.say{padding:26px max(5vw,20px) clamp(36px,5vw,64px) max(5vw,20px);padding-left:max(calc((100vw - 1180px)/2),5vw,20px);display:flex;flex-direction:column}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.bar button{font:inherit;color:#fff;background:none;border:2px solid rgb(255 255 255/.45);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.bar button:hover{border-color:var(--sky);color:var(--sky)}
+.say h1{font-size:clamp(36px,5.2vw,62px);margin:auto 0 0;padding-top:44px}
+.say p{margin-top:22px;font-size:19px;color:#f3dfe3}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 auto}
+.go a{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sky);color:#23090f}
+.go a+a{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgb(255 255 255/.45)}
+.go a:hover{background:#fff;color:#23090f}
+.face{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);min-height:560px}.say p{font-size:17px}}
+@media(max-width:600px){.top{grid-template-columns:minmax(0,1fr);min-height:0}.face{aspect-ratio:1/.72;object-position:50% 24%;order:-1}.say h1{padding-top:30px;margin:0}}
+</style>
+<header class="top">
+  <div class="say">
+    <div class="bar"><span>Rahim Rady</span><button id="lang" type="button" lang="en">English</button></div>
+    <h1 data-i="h1">Je construis des agents IA, puis je vérifie qu’ils ont raison.</h1>
+    <p data-i="intro">Développeur IA junior à Lyon. J’ai une licence Informatique et 360 heures de formation en data science et IA. Je travaille en Python et en TypeScript.</p>
+    <div class="go"><a href="#projets" data-i="see">Voir les projets</a><a href="mailto:rahimrady@gmail.com" data-i="write">M’écrire</a></div>
+  </div>
+  <img class="face" src="/img/rahim.jpg" width="500" height="500" alt="Rahim Rady">
+</header>
+
+<style>
+.odor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,5vw,80px);align-items:center}
+.odor p{margin-top:20px}
+.test{background:var(--wine);color:#fff;border-radius:20px;padding:clamp(22px,3vw,38px)}
+.test h3{font-size:20px;line-height:1.35}
+.row{margin-top:26px}
+.row b{display:block;font-size:17px}
+.duo{display:grid;grid-template-columns:104px minmax(0,1fr) 70px;gap:12px;align-items:center;margin-top:9px;font-size:15px}
+.duo i{display:block;height:16px;border-radius:4px;background:#b98a96;min-width:3px}
+.duo.on i{background:var(--sky)}
+.duo strong{font-size:19px;text-align:right;font-variant-numeric:tabular-nums}
+.test small{display:block;margin-top:26px;font-size:15px;line-height:1.5;color:#f3dfe3}
+.try{margin-top:clamp(36px,5vw,64px);padding-top:clamp(28px,4vw,44px);border-top:1px solid light-dark(#e3cfd4,#553039);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(24px,5vw,80px)}
+.try h3{font-size:clamp(22px,2.6vw,28px)}
+.try p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.chips button{font:600 16px/1 "Rethink Sans",system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid light-dark(#cfaeb7,#6d3f4c);background:none;color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#23090f}
+.found{list-style:none;margin:0;padding:0}
+.found li{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:2px 16px;padding:12px 0;border-bottom:1px solid light-dark(#eddfe2,#43242d)}
+.found b{overflow-wrap:anywhere;line-height:1.35}
+.found strong{text-align:right;font-variant-numeric:tabular-nums}
+.found span{color:var(--mute);font-size:15px;line-height:1.45}
+@media(max-width:860px){.odor,.try{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.duo{grid-template-columns:86px minmax(0,1fr) 62px;gap:8px}}
+</style>
+<main id="projets">
+<section class="band"><div class="in odor">
+  <div>
+    <h2 data-i="o_t">OdorMap : un agent qui cherche avant de répondre</h2>
+    <p data-i="o_1">On décrit une odeur ou une molécule, et l’application répond. Nous l’avons construite à trois au Wagon, à partir de 4 983 molécules et de 138 odeurs. J’ai écrit l’agent et ses huit outils en Python.</p>
+    <p data-i="o_2">Un petit modèle de langage invente volontiers des noms de molécules. J’ai donc cadré le mien : les odeurs viennent d’une liste fixe, et un mot inconnu ne renvoie rien. Puis je l’ai testé deux fois sur les mêmes 50 cas, avec et sans ses outils.</p>
+    <div class="links"><a href="https://github.com/elenak-88/odormap/blob/master/src/odormap/agent.py" data-i="o_b">Lire le code de l’agent</a></div>
+  </div>
+  <div class="test" id="test"></div>
+</div>
+<div class="in try" id="try" hidden>
+  <div>
+    <h3 data-i="t_t">Essayez un des huit outils de l’agent</h3>
+    <p data-i="t_1">Choisissez des odeurs. L’outil classe les molécules de la base selon les odeurs qu’elles partagent avec votre choix.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <ol class="found" id="found" aria-live="polite"></ol>
+</div></section>
+
+<style>
+.shy{background:var(--soft)}
+.shy .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,1.4vw,18px)}
+.phones img{width:100%;height:auto;border-radius:14px;box-shadow:0 14px 34px rgb(75 19 34/.18)}
+.phones img:nth-child(2){transform:translateY(-22px)}
+.shy p{margin-top:20px}
+.facts{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px}
+.facts li{padding-top:10px;border-top:1px solid light-dark(#e3cfc6,#553039)}
+@media(max-width:860px){.shy .in{grid-template-columns:minmax(0,1fr)}.phones{order:2;margin-top:18px}}
+</style>
+<section class="band shy"><div class="in">
+  <div class="phones"><img src="/img/shytext-signal.jpg" width="520" height="1127" alt="ShyText : la liste des lieux proches" loading="lazy"><img src="/img/shytext-lieu.jpg" width="520" height="1127" alt="ShyText : les personnes présentes dans un lieu" loading="lazy"><img src="/img/shytext-chat.jpg" width="520" height="1127" alt="ShyText : une conversation acceptée" loading="lazy"></div>
+  <div>
+    <h2 data-i="s_t">ShyText : une application iPhone, de l’idée à l’App Store</h2>
+    <p data-i="s_1">Dans un café, on signale qu’on est ouvert à la discussion. Quelqu’un envoie un mot, et le chat ne s’ouvre que si l’autre accepte. Personne n’apparaît sur une carte. Je la conçois et la développe seul depuis avril 2025.</p>
+    <ul class="facts">
+      <li data-i="s_2">En ligne en cinq langues, version 1.1.4 en décembre 2026</li>
+      <li data-i="s_3">TypeScript, React Native, Firebase, fonctions serverless</li>
+      <li data-i="s_4">Règles d’accès aux données, signalements, modération et tests automatisés</li>
+      <li data-i="s_5">Développée avec Cursor et Claude : je relis et je teste avant chaque version</li>
+    </ul>
+    <div class="links"><a href="https://apps.apple.com/app/shytext/id6745570237" data-i="s_a">La voir sur l’App Store</a><a href="https://github.com/Lomanelo/ShyText" data-i="s_b">Lire le code</a></div>
+  </div>
+</div></section>
+
+<style>
+.work .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(28px,5vw,80px)}
+.job{padding:20px 0;border-top:1px solid light-dark(#e3cfd4,#553039)}
+.job:first-child{border-top:0;padding-top:4px}
+.job h3{font-size:21px;line-height:1.3}
+.job span{display:block;color:var(--mute);margin:4px 0 8px}
+@media(max-width:860px){.work .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band work"><div class="in">
+  <h2 data-i="w_t">J’ai aussi l’habitude des clients et des équipes</h2>
+  <div>
+    <div class="job"><h3 data-i="w1">Stagiaire développement web et support, VIM33 Consulting</h3><span data-i="w1d">Avril à juin 2026, à distance</span><p data-i="w1p">Site d’un client en Next.js avec prise de rendez-vous, mise en place de Zoho CRM, support de premier niveau, documentation des problèmes connus.</p></div>
+    <div class="job"><h3 data-i="w2">Assistant manager, puis barman, à Lyon</h3><span data-i="w2d">Depuis janvier 2023, en parallèle de mes études</span><p data-i="w2p">Une équipe de six, des plannings, des clients et des imprévus.</p></div>
+    <div class="job"><h3 data-i="w3">Licence Informatique, Université Lumière Lyon 2</h3><span data-i="w3d">Obtenue en juin 2026, puis Le Wagon d’octobre à décembre 2026</span><p data-i="w3p">Français et anglais courants, arabe langue maternelle.</p></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+.end{background:var(--wine);color:#fff}
+.end h2{max-width:20ch}
+.end a{color:var(--sky)}
+.end .links{font-size:19px}
+.end small{display:block;margin-top:48px;font-size:15px;color:#e5c6cd}
+</style>
+<footer class="band end"><div class="in">
+  <h2 data-i="e_t">Je cherche une alternance de niveau master en IA ou en data, ou un premier poste.</h2>
+  <div class="links"><a href="mailto:rahimrady@gmail.com">rahimrady@gmail.com</a><a href="https://www.linkedin.com/in/rahimrady">LinkedIn</a><a href="https://github.com/Lomanelo">GitHub</a></div>
+  <small id="film"><a href="/film/" data-i="film">Mon ancien site : un film à faire défiler</a></small>
+</div></footer>
+
+<script>
+{
+const EN={h1:'I build AI agents, then check that they are right.',
+intro:'Junior AI developer in Lyon, France. I have a degree in computer science and 360 hours of training in data science and AI. I work in Python and TypeScript.',
+see:'See the projects',write:'Email me',
+o_t:'OdorMap: an agent that looks things up before it answers',
+o_1:'You describe a smell or a molecule, and the app answers. Three of us built it at Le Wagon, from 4,983 molecules and 138 odors. I wrote the agent and its eight Python tools.',
+o_2:'A small language model is quick to invent molecule names. So I kept mine on rails: odors come from a fixed list, and an unknown word returns nothing. Then I tested it twice on the same 50 cases, with and without its tools.',
+o_b:'Read the agent’s code',
+t_t:'Try one of the agent’s eight tools',t_1:'Pick some odors. The tool ranks the molecules in the database by the odors they share with your choice.',
+s_t:'ShyText: an iPhone app, from idea to App Store',
+s_1:'In a café, you signal that you are open to a chat. Someone sends you a note, and the chat opens only if you accept. Nobody ever shows on a map. I have designed and built it on my own since April 2025.',
+s_2:'Live in five languages, version 1.1.4 in December 2026',
+s_3:'TypeScript, React Native, Firebase, serverless functions',
+s_4:'Data access rules, reports, moderation and automated tests',
+s_5:'Built with Cursor and Claude: I review and test before every release',
+s_a:'See it on the App Store',s_b:'Read the code',
+w_t:'I am also used to customers and teams',
+w1:'Web development and support intern, VIM33 Consulting',w1d:'April to June 2026, remote',
+w1p:'A client website in Next.js with appointment booking, setting up Zoho CRM, first-level support, and notes on known issues.',
+w2:'Assistant manager, then bartender, in Lyon',w2d:'Since January 2023, alongside my studies',
+w2p:'A team of six, schedules, customers and surprises.',
+w3:'Bachelor’s degree in computer science, Université Lumière Lyon 2',w3d:'Awarded in June 2026, then Le Wagon from October to December 2026',
+w3p:'Fluent French and English, native Arabic.',
+e_t:'I am looking for a master’s-level apprenticeship in AI or data, or a first job.',
+film:'My previous site: a film you scroll through'};
+const T={fr:{t:'Même modèle, mêmes 50 cas, avec et sans les outils',off:'Sans outils',on:'Avec outils',r:['Nom de la molécule exact','Au moins une odeur juste','Odeur complète'],n:'La suite du travail : les odeurs encore incomplètes.',d:',',more:k=>k?' + '+k+(k>1?' autres odeurs':' autre odeur'):'',none:'Choisissez au moins une odeur.'},
+en:{t:'Same model, same 50 cases, with and without the tools',off:'Without',on:'With tools',r:['Correct molecule name','At least one correct odor','Complete odor'],n:'What comes next: the odors that are still incomplete.',d:'.',more:k=>k?' + '+k+(k>1?' more odors':' more odor'):'',none:'Pick at least one odor.'}};
+const V=[[0,93],[64.6,87.5],[12.1,42.5]];
+const SMELL=[['fruity','fruité'],['green','vert'],['apple','pomme'],['banana','banane'],['citrus','agrumes'],['coconut','coco'],['rose','rose'],['honey','miel'],['vanilla','vanille'],['mint','menthe'],['coffee','café'],['cocoa','cacao'],['spicy','épicé'],['woody','boisé'],['smoky','fumé'],['leathery','cuir'],['musk','musc'],['garlic','ail']];
+const picked=new Set(['rose','fruity','honey']),chips=document.getElementById('chips'),found=document.getElementById('found');
+let base=null;
+const esc=x=>x.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+/* same rule as find_molecules_from_smells in the agent: shared odors / all odors of the two lists */
+const rank=ids=>base.mol.map(([name,od])=>{const k=od.filter(i=>ids.includes(i));return{name,k,extra:od.length-k.length,score:k.length/(od.length+ids.length-k.length)}}).filter(x=>x.k.length).sort((a,b)=>b.score-a.score||a.name.length-b.name.length).slice(0,5);
+const smell=()=>{
+  if(!base)return;
+  const en=document.documentElement.lang==='en',t=T[en?'en':'fr'],word=w=>{const p=SMELL.find(x=>x[0]===w);return p?p[en?0:1]:w};
+  chips.innerHTML=SMELL.map(([w])=>'<button type="button" data-w="'+w+'" aria-pressed="'+picked.has(w)+'">'+word(w)+'</button>').join('');
+  const ids=[...picked].map(w=>base.labels.indexOf(w));
+  found.innerHTML=ids.length?rank(ids).map(x=>'<li><b>'+esc(x.name)+'</b><strong>'+Math.round(x.score*100)+(en?'%':'\u00a0%')+'</strong><span>'+x.k.map(i=>word(base.labels[i])).join(', ')+t.more(x.extra)+'</span></li>').join(''):'<li><span>'+t.none+'</span></li>';
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const w=b.dataset.w;picked.has(w)?picked.delete(w):picked.add(w);smell();chips.querySelector('[data-w="'+w+'"]').focus()});
+fetch('/data/odors.json').then(r=>r.ok?r.json():Promise.reject(r.status)).then(d=>{base=d;document.getElementById('try').hidden=false;smell()}).catch(()=>{});
+const els=[...document.querySelectorAll('[data-i]')],FR={};
+els.forEach(e=>FR[e.dataset.i]=e.textContent);
+const btn=document.getElementById('lang'),test=document.getElementById('test');
+const show=l=>{
+  const en=l==='en',t=T[l],f=x=>String(x).replace('.',t.d)+(en?'%':'\u00a0%');
+  document.documentElement.lang=l;
+  els.forEach(e=>e.textContent=(en?EN:FR)[e.dataset.i]);
+  btn.textContent=en?'Français':'English';btn.lang=en?'fr':'en';
+  test.innerHTML='<h3>'+t.t+'</h3>'+V.map((v,i)=>'<div class="row"><b>'+t.r[i]+'</b>'+v.map((x,k)=>'<div class="duo'+(k?' on':'')+'"><span>'+(k?t.on:t.off)+'</span><i style="width:'+x+'%"></i><strong>'+f(x)+'</strong></div>').join('')+'</div>').join('')+'<small>'+t.n+'</small>';
+  smell();
+};
+btn.addEventListener('click',()=>{const l=document.documentElement.lang==='fr'?'en':'fr';show(l);history.replaceState(null,'',l==='en'?'#en':location.pathname)});
+show(location.hash==='#en'?'en':'fr');
+}
+</script>
+</body>
 </html>
